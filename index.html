@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дневник 5В — Окишев Сергей</title>
+<style>
+:root{--b:#667eea;--p:#764ba2;--c:#fff;--t:#1e293b;--m:#64748b;--r:#e2e8f0;--th:#f1f5f9}
+[data-d="1"]{--c:#1e293b;--t:#e2e8f0;--m:#94a3b8;--r:#334155;--th:#0f172a}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;padding:14px;color:var(--t);transition:.3s}
+.w{max-width:900px;margin:auto;background:var(--c);border-radius:20px;box-shadow:0 20px 50px #0005;overflow:hidden}
+header{background:linear-gradient(135deg,#ffd700,#ffb700);padding:20px 14px;text-align:center;color:#5a3a00;position:relative}
+h1{font-size:21px}
+.sc{font-size:11.5px;opacity:.9;margin-top:4px}
+.sub{margin-top:6px;font-size:14px;font-weight:600}
+.q{display:inline-block;margin-top:6px;background:#fff6;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.avg{display:inline-block;margin-top:8px;background:var(--c);color:#e67e00;padding:5px 14px;border-radius:20px;font-weight:700;font-size:13px}
+.tb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+button{cursor:pointer;font-family:inherit}
+.tb button,.ab{border:0;border-radius:16px;padding:6px 12px;font-size:12px;font-weight:600;background:#fff5;color:#5a3a00}
+.th{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;font-size:17px;background:#fff5}
+.bdg{position:absolute;top:12px;left:12px;background:#e74c3c;color:#fff;padding:4px 10px;border-radius:16px;font-size:11px;font-weight:700}
+.ap{background:#fef3c7;color:#92400e;padding:10px 14px;border-bottom:2px solid #f59e0b;font-size:12.5px}
+.ap button{background:#ef4444;color:#fff;border:0;border-radius:8px;padding:4px 10px;float:right}
+.tabs{display:flex;gap:4px;padding:8px;background:var(--th);overflow-x:auto}
+.tab{flex:1 0 auto;border:0;border-radius:10px;padding:9px 12px;font-weight:600;font-size:13px;background:var(--r);color:var(--t)}
+.tab.on{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--r);font-size:13.5px}
+th{background:var(--th);color:var(--m);font-size:11px;text-transform:uppercase}
+td.s{text-align:left;font-weight:600;padding-left:12px}
+td.h{text-align:left;font-size:12.5px;color:var(--m)}
+.rm{display:inline-block;background:var(--th);color:var(--m);font-size:10.5px;padding:1px 6px;border-radius:6px;margin-left:4px}
+.ed{outline:0;border-radius:5px;padding:2px 4px}
+.ed[contenteditable="true"]:focus{background:var(--th)}
+.g{width:34px;height:34px;border-radius:50%;border:0;font-weight:800;font-size:15px;background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;box-shadow:0 3px 8px #4facfe66;transition:transform .2s}
+.g:hover{transform:scale(1.12)}
+.g[data-g="4"]{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#5a3a00}
+.g[data-g="3"]{background:#f97316;color:#fff}
+.g[data-g="2"]{background:#ef4444;color:#fff}
+.g.fin{background:linear-gradient(135deg,#fcd34d,#f59e0b);color:#5a3a00}
+.addbtn{width:100%;border:1.5px dashed var(--r);background:var(--th);color:var(--m);border-radius:10px;padding:8px;margin-top:8px;font-weight:600;font-size:12.5px}
+.bs{padding:16px;background:var(--th)}
+.bs h3{font-size:12px;color:var(--m);margin-bottom:10px;text-transform:uppercase}
+.bells{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.bell{display:flex;align-items:center;gap:8px;background:var(--c);padding:7px 9px;border-radius:10px;border:1px solid var(--r);font-size:12.5px;font-weight:600}
+.bn{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+footer{text-align:center;padding:14px;font-size:11.5px;color:var(--m);background:var(--th);cursor:pointer;user-select:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:#1e293b;color:#fff;padding:11px 20px;border-radius:24px;font-weight:600;font-size:13px;opacity:0;transition:.35s;z-index:99;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.m{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:100}
+.mb{background:var(--c);padding:18px;border-radius:16px;text-align:center;width:280px}
+.mb .gr{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.mb .g{width:46px;height:46px;font-size:19px}
+@media(max-width:600px){body{padding:8px}th,td{padding:8px 4px;font-size:12px}td.h{font-size:11px}.g{width:30px;height:30px;font-size:13px}h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="bdg" id="bdg" hidden>🔧 Админ</div>
+<button class="th" id="th">🌙</button>
+<div style="font-size:26px">🏫</div>
+<h1>📘 Электронный дневник</h1>
+<div class="sc">МБОУ СОШ № 16 имени Альберта Лиханова г. Кирова</div>
+<div class="sub">5В класс • <span class="ed" id="nm" contenteditable="true">Окишев Сергей Александрович</span></div>
+<div class="q">📅 II четверть • уроки по 40 минут</div><br>
+<div class="avg" id="avg">Средний балл: …</div>
+<div class="tb">
+<button id="ex">💾 Сохранить</button>
+<button id="im">📂 Загрузить</button>
+<input type="file" id="fi" accept=".json" hidden>
+<button id="rs">🔄 Сбросить</button>
+</div>
+</header>
+<div class="ap" id="ap" hidden><button id="ax">Выйти</button><b>🔧 Режим администратора</b> — клик по оценке меняет 5/4/3/2; предмет, кабинет и ДЗ можно править.<div id="st" style="margin-top:6px"></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="sum" hidden style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;background:var(--th);text-align:center;font-size:12px"></div>
+<table><thead id="hd"></thead><tbody id="bd"></tbody></table>
+<div class="bs"><h3>🕐 Расписание звонков (40 мин)</h3><div class="bells" id="bells"></div></div>
+<footer id="ft">© II четверть • 5В класс • Пятёрки — часто, четвёрки — редко 😉</footer>
+</div>
+<div class="toast" id="ts"></div>
+<div class="m" id="gm" hidden><div class="mb"><b>Оценка</b><div class="gr" id="gbt"></div><button id="gc" style="border:0;background:#eef2ff;padding:7px 18px;border-radius:8px;font-weight:600">Отмена</button></div></div>
+<script>
+const D=["Пн","Вт","Ср","Чт","Пт","Сб"],KEY="diary5v_q2";
+const DEF={nm:"Окишев Сергей Александрович",th:0,day:"Пн",bells:["8:00–8:40","8:50–9:30","9:40–10:20","10:30–11:10","11:20–12:00","12:10–12:50","13:00–13:40"],days:{
+"Пн":[[1,"Физкультура","зал","Спортивная форма",5],[2,"Физкультура","зал","Спортивная обувь",5],[3,"Биология","43","§9, рабочая тетрадь",5],[4,"Русский язык","44","Упр. 145, падежи",5],[5,"Математика","24","№312, 315",5],[6,"Иностранный язык (англ.)","39","Unit 3, стр.42",5]],
+"Вт":[[2,"ИЗО","24","Гуашь, кисти",5],[3,"Музыка","24","Повторить песню",5],[4,"Русский язык","43","Упр. 150, разбор",5],[5,"Математика","24","№320–323",4],[6,"Литература","44","Читать «Муму»",5]],
+"Ср":[[2,"История","25","§14, вопросы",5],[3,"Математика","24","№330, 332",5],[4,"Русский язык","44","Упр. 158, словарь",4],[5,"Труд (Технология)","мук","Цветная бумага, клей",5],[6,"Труд (Технология)","мук","Доделать поделку",5]],
+"Чт":[[2,"Русский язык","43","Подготовка к диктанту",5],[3,"Математика","24","№340, 342",5],[4,"Литература","44","Вопросы по тексту",4],[5,"Русский язык","42","Упр. 162",5],[6,"Иностранный язык (англ.)","39","Выучить слова Unit 3",5]],
+"Пт":[[1,"РОВ (Разговоры о важном)","39","Сообщение о семье",5],[2,"История","27","§15, конспект",5],[3,"История","25","Вопросы §15",5],[4,"Литература","44","Читать главу 4",5],[5,"Математика","24","№350, 352",5],[6,"География","27","§12, на карту",5]],
+"Сб":[]}};
+const SUB=["Русский язык","Литература","Иностранный язык (англ.)","Математика","География","ИЗО","Музыка","Физкультура","История","Биология","Труд (Технология)","РОВ (Разговоры о важном)"];
+const TABS=[...D,"Итоги II четв."];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let S;try{S=JSON.parse(ls.get(KEY)||"null")}catch(e){}S=S||JSON.parse(JSON.stringify(DEF));
+let adm=0,cc=0,lt=0,tt;
+const el=id=>document.getElementById(id);
+const sv=()=>ls.set(KEY,JSON.stringify(S));
+function ts(t){const e=el("ts");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)}
+function th(){document.documentElement.dataset.d=S.th?1:0;el("th").textContent=S.th?"☀️":"🌙"}
+let ac;
+function ding(g){try{ac=ac||new(AudioContext||webkitAudioContext)();const f={5:[880,1320,1760],4:[740,990],3:[550,660],2:[330,392]}[g]||[880];f.forEach((v,i)=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=v;a.gain.setValueAtTime(.12,ac.currentTime+i*.07);a.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.07+.4);o.connect(a);a.connect(ac.destination);o.start(ac.currentTime+i*.07);o.stop(ac.currentTime+i*.07+.45)})}catch(e){}}
+function rt(){el("tabs").innerHTML="";TABS.forEach(d=>{const b=document.createElement("button");b.className="tab"+(S.day===d?" on":"");b.textContent=d;b.onclick=()=>{S.day=d;sv();rt();rb()};el("tabs").appendChild(b)})}
+function pick(cur,done){
+if(!adm){ding(cur);ts({5:"Великолепно! ⭐",4:"Хорошо! 👍",3:"Подтянись 💪",2:"Исправим! 📖"}[cur]||"Отлично!");return}
+el("gbt").innerHTML="";
+[5,4,3,2].forEach(g=>{const b=document.createElement("button");b.className="g";b.dataset.g=g;b.textContent=g;b.onclick=()=>{el("gm").hidden=true;done(g);sv();rb();avg();ding(g)};el("gbt").appendChild(b)});
+el("gm").hidden=false}
+function rb(){
+const hd=el("hd"),bd=el("bd"),sm=el("sum");
+if(S.day==="Итоги II четв."){
+sm.hidden=false;let a=0,n=0,c5=0,c4=0;
+D.forEach(d=>(S.days[d]||[]).forEach(x=>{a+=x[4];n++;x[4]===5?c5++:x[4]===4?c4++:0}));
+sm.innerHTML=`<div><b>${(a/n).toFixed(2)}</b><br>Средний</div><div><b>${n}</b><br>Оценок</div><div><b>${c5}</b><br>Пятёрок</div><div><b>${c4}</b><br>Четвёрок</div>`;
+hd.innerHTML="<tr><th>№</th><th>Предмет</th><th>Оценки за II четв.</th><th>Итог</th></tr>";
+bd.innerHTML="";
+SUB.forEach((s,i)=>{
+const its=[];D.forEach(d=>(S.days[d]||[]).forEach((x,j)=>{if(x[1]===s)its.push({d,j,g:x[4]})}));
+const tr=document.createElement("tr");tr.innerHTML=`<td>${i+1}</td><td class="s">${s}</td><td></td><td></td>`;
+const gd=tr.children[2];
+if(!its.length){gd.textContent="нет оценок";gd.style.color="var(--m)"}
+else its.forEach(it=>{const b=document.createElement("button");b.className="g";b.dataset.g=it.g;b.textContent=it.g;b.onclick=()=>pick(it.g,v=>S.days[it.d][it.j][4]=v);gd.appendChild(b)});
+const td=tr.children[3];
+if(its.length){const av=its.reduce((p,c)=>p+c.g,0)/its.length;const f=document.createElement("button");f.className="g fin";f.textContent=Math.max(2,Math.min(5,Math.round(av)));f.onclick=()=>{ding(5);ts("Итог за II четверть: 5! 🎉")};td.appendChild(f)}
+else td.textContent="—";
+bd.appendChild(tr)})}
+else{
+sm.hidden=true;
+hd.innerHTML="<tr><th>№</th><th>Предмет</th><th>Оценка</th><th>Домашнее задание</th></tr>";
+bd.innerHTML="";
+const arr=S.days[S.day]||[];
+if(!arr.length){bd.innerHTML='<tr><td colspan="4" style="padding:30px">🎈 Выходной — уроков нет!</td></tr>';return}
+arr.forEach((x,idx)=>{
+const tr=document.createElement("tr");
+tr.innerHTML=`<td>${x[0]}</td><td class="s"><span class="ed" contenteditable="${adm}">${x[1]}</span><span class="rm ed" contenteditable="${adm}">каб. ${x[2]||"—"}</span></td><td></td><td class="h"><span class="ed" contenteditable="${adm}">${x[3]}</span></td>`;
+const ed=tr.querySelectorAll(".ed");
+ed[0].oninput=()=>x[1]=ed[0].textContent.trim();
+ed[1].oninput=()=>x[2]=ed[1].textContent.replace(/^каб\.\s*/,"").trim();
+ed[2].oninput=()=>x[3]=ed[2].textContent.trim();
+const g=document.createElement("button");g.className="g";g.dataset.g=x[4];g.textContent=x[4];g.onclick=()=>pick(x[4],v=>x[4]=v);tr.children[2].appendChild(g);
+if(adm){const del=document.createElement("button");del.textContent="🗑️";del.style.cssText="border:0;background:none;margin-left:4px;font-size:14px";del.onclick=()=>{arr.splice(idx,1);sv();rb();avg()};tr.children[3].appendChild(del)}
+bd.appendChild(tr)});
+if(adm){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;const b=document.createElement("button");b.className="addbtn";b.textContent="➕ Добавить предмет в "+S.day;b.onclick=()=>{const ns=arr.length?Math.max(...arr.map(v=>v[0]))+1:1;arr.push([ns,"Новый предмет","","",5]);sv();rb();avg()};td.appendChild(b);tr.appendChild(td);bd.appendChild(tr)}}}
+function rbell(){el("bells").innerHTML="";S.bells.forEach((t,i)=>{const d=document.createElement("div");d.className="bell";d.innerHTML=`<span class="bn">${i+1}</span><span class="ed" contenteditable="true">${t}</span>`;d.querySelector(".ed").oninput=e=>{S.bells[i]=e.target.textContent;sv()};el("bells").appendChild(d)})}
+function avg(){let a=0,n=0;D.forEach(d=>(S.days[d]||[]).forEach(x=>{a+=x[4];n++}));el("avg").textContent=`Средний балл за II четверть: ${(a/n).toFixed(2)} ⭐`;if(adm)st()}
+function st(){const c={2:0,3:0,4:0,5:0};let a=0,n=0;D.forEach(d=>(S.days[d]||[]).forEach(x=>{c[x[4]]++;a+=x[4];n++}));el("st").textContent=`⭐5: ${c[5]} • 🟡4: ${c[4]} • 🟠3: ${c[3]} • 🔴2: ${c[2]} • Ср. ${(a/n).toFixed(2)}`}
+function admOn(){adm=1;el("ap").hidden=false;el("bdg").hidden=false;rb();st();ts("🔧 Режим администратора включён!")}
+function admOff(){adm=0;el("ap").hidden=true;el("bdg").hidden=true;rb();ts("🔒 Админ выключен")}
+el("ft").onclick=()=>{const n=Date.now();if(n-lt>2500)cc=0;lt=n;cc++;if(cc>=5){cc=0;adm?admOff():admOn()}else ts(`🔐 До админки: ${5-cc} ${5-cc===1?"нажатие":"нажатия"}`)};
+el("th").onclick=()=>{S.th=S.th?0:1;th();sv()};
+el("rs").onclick=()=>{if(confirm("Сбросить всё?")){S=JSON.parse(JSON.stringify(DEF));sv();th();el("nm").textContent=S.nm;rt();rb();avg();rbell()}};
+el("ex").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="diary-5V-Q2.json";a.click()}catch(e){ts("Сохранение доступно в браузере")}};
+el("im").onclick=()=>el("fi").click();
+el("fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);sv();th();el("nm").textContent=S.nm||DEF.nm;rt();rb();avg();rbell();ts("📂 Загружено!")}catch{ts("❌ Ошибка файла")}};r.readAsText(f)};
+el("nm").oninput=e=>{S.nm=e.target.textContent;sv()};
+el("ax").onclick=admOff;
+el("gc").onclick=()=>el("gm").hidden=true;
+el("nm").textContent=S.nm||DEF.nm;
+th();rt();rb();avg();rbell();
+</script>
+</body>
+</html>
